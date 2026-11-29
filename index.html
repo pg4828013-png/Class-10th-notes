@@ -126,5 +126,20 @@ function update(){
 }
 $("language").addEventListener("change",update);$("board").addEventListener("change",renderChapters);$("search").addEventListener("input",renderChapters);
 $("year").textContent=new Date().getFullYear();update();
-</script>
+</script>const oldRenderChapters = renderChapters;
+renderChapters = function(){
+ oldRenderChapters();
+ const s = data.find(x => x.id === selected);
+ if(s && s.id === "math"){
+  document.querySelectorAll(".chapter").forEach(article=>{
+   if(article.querySelector("h3")?.textContent.trim() === (lang()==="hi"?"वास्तविक संख्याएँ":"Real Numbers")){
+    const link=document.createElement("a");
+    link.href="Class_10_Maths_Chapter_1_Real_Numbers_Notes.pdf";
+    link.textContent="📥 PDF नोट्स डाउनलोड करें";
+    link.target="_blank";
+    article.appendChild(link);
+   }
+  });
+ }
+};
 </body></html>
